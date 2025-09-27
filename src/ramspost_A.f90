@@ -16,7 +16,8 @@ program ramspost
     include 'rcommons.h'
     parameter(maxfiles=2000, nplmax=50, maxpatch=5)
 
-    character*240 fln(maxfiles), fprefix, cfln, gprefix
+    character*240 fln(maxfiles), cfln
+    character*512 fprefix, gprefix
     character*40 vpln(200), cdum1
     character*16 vp(200), vpun(200), cdum2, proj, anl2gra, mean_type, ascii_data
     character*1 cgrid, patchnumber
@@ -753,7 +754,7 @@ end subroutine ep_setdate
 
 subroutine RAMS_filelist(fnames, file_prefix, nfile)
     character fnames(*)*(*), file_prefix*(*)
-    character file*240, command*240
+    character file*512, command*240
 
     ! This version uses nfile as flag for whether to stop if no files exist.
     !    If nfile.ge.0, then stop
@@ -783,10 +784,11 @@ subroutine RAMS_filelist(fnames, file_prefix, nfile)
     rewind iun
 
     do nf = 1, 1000000
-        read (iun, '(a128)', end=30, err=30) file
-        fnames(nf) = file
+        read (iun, '(a256)', end=30, err=30) file
+        fnames(nf) = trim(file)
+        print *,'LFR-DBG File_inventory: ',nf,trim(file)
     end do
-
+ 
 30  continue
 
     close (iun)
