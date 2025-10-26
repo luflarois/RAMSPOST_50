@@ -50,7 +50,7 @@ do nfn=1,nfile
 
    allocate (anal_table(nvbtab))
    do nv=1,nvbtab
-      print*,huge(anal_table(nv)%npointer)
+      !print*,huge(anal_table(nv)%npointer)
       !print *,'Reading line: ',nv
       read(10,*) anal_table(nv)%string   &
                 ,anal_table(nv)%npointer  &
