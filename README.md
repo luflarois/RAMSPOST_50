@@ -1,6 +1,6 @@
 # RAMSPOST_5.0
 
-System to pos processing BRAMS' model analisys output
+System to pos processing BRAMS' model analysis output
 
 ### Authors
 
@@ -26,7 +26,7 @@ informações de todas as variáveis de saída retornadas pelo modelo. O RAMSPOS
 arquivos de análises vfm como entrada para produzir os arquivos de saída correspondentes ao
 formato de entrada do software GrADS (Grid Analysis and Display System) para a posterior
 visualização gráfica. O GrADS é uma ferramenta que permite o acesso, a manipulação e a
-visualização de dados de ciências da Terra (http://grads.iges.org/grads/grads.html).
+visualização de dados de ciências da Terra (http://opengrads.org/).
 
 ### Estrutura
 
@@ -52,16 +52,29 @@ The goal is pos-processing BRAMS 5.1 output files (analysis) for visualization w
 Follow the steps:
 1. making  library "libutils-ramspost.a"
   a) go to "LIB" directory
-  b) set your fortran and C compilers using the file named "include.mk.opt.ramspost"
+  b) set your fortran and C compilers using the file named "include_ramspost_lib.mk"
   c) execute the command:  make -f Make.utils.opt
 2. making the executable "ramspost_50"
   a) set your fortran and C compilers using the file named "include_ramspost.mk"
   b) execute the command:  make -f Makefile_50
   
-The file "ramspost.inp" is a namelist read by the executable "ramspost_50" which will create 
-GrADS files with the variables defined in the namelist.
-For a complete list of the variables avalaible, look at the file 
-"README_var_library_for_BRAMS5.1"
+## Usage
+The file "ramspost.inp" is a namelist read by the executable "ramspost_50" which will create GrADS files with the variables defined in the namelist. The file must be in the current directory.
+For a complete list of the available variables, look at the end of the file
+"guiaRamspost-2015.pdf"
 
+The standard usage is as follows:
+```bash
+./rampost_50
+```
+A parallel execution is also available through a bash script splitting the input files into standalone namelists.
+You can pass an optional number as an argument for the number of parallel processes, that defaults to 8. Also optionally, you can set environment variables for the paths of the binary and namelist. It will be linked in the proper folders.
 
+```bash
+./parallel_ramspost.bash
+```
 
+Defaults example:
+```bash
+RAMSPOST_PATH="./ramspost_50" RAMSPOST_INP_PATH="./ramspost.inp" ./parallel_ramspost.bash 8
+```
